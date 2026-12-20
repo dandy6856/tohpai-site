@@ -11,7 +11,7 @@ on:
         options: [ok, maintenance, incident]
         default: incident
       back:
-        description: "คาดว่าจะกลับมา (เวลาไทย เช่น 2026-12-22 03:00) — เว้นว่างได้"
+        description: "คาดว่าจะกลับมา เวลาไทย เช่น 15:00 หรือ 3 PM (วันนี้; ถ้าเลยแล้วเป็นพรุ่งนี้) หรือ 22/12/2026 15:00 — เว้นว่างได้"
         required: false
       note_th:
         description: "ข้อความเพิ่ม ภาษาไทย (เว้นว่างได้)"
@@ -34,29 +34,7 @@ jobs:
           BACK: ${{ inputs.back }}
           NOTE_TH: ${{ inputs.note_th }}
           NOTE_EN: ${{ inputs.note_en }}
-        run: |
-          python3 - <<'PY'
-          import json, os, datetime as dt
-          back = os.environ.get("BACK", "").strip()
-          back_utc = None
-          if back:
-              local = dt.datetime.strptime(back, "%Y-%m-%d %H:%M")          # Thai time, UTC+7
-              back_utc = (local - dt.timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:00Z")
-          with open("status.json", encoding="utf-8") as f:
-              old = json.load(f)
-          note = {k: v for k, v in {"th": os.environ.get("NOTE_TH", "").strip(), "en": os.environ.get("NOTE_EN", "").strip()}.items() if v}
-          status = {
-              "state": os.environ["STATE"],
-              "backUtc": back_utc if os.environ["STATE"] != "ok" else None,
-              "note": note if os.environ["STATE"] != "ok" else {},
-              "links": old.get("links", {}),
-              "updatedUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-          }
-          with open("status.json", "w", encoding="utf-8") as f:
-              json.dump(status, f, ensure_ascii=False, indent=2)
-              f.write("\n")
-          print(json.dumps(status, ensure_ascii=False, indent=2))
-          PY
+        run: python3 scripts/set_status.py
       - name: Publish
         run: |
           git config user.name "status-bot"
