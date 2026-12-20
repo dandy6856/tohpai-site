@@ -1,0 +1,66 @@
+# Set the game's status from anywhere (GitHub app → Actions → "Set game status" → Run workflow), even while the
+# game server is down. The app reads status.json when it cannot reach the server and tells players what is going on.
+name: Set game status
+
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: "ok = ปกติ · maintenance = ปิดปรับปรุง · incident = ระบบมีปัญหา"
+        type: choice
+        options: [ok, maintenance, incident]
+        default: incident
+      back:
+        description: "คาดว่าจะกลับมา (เวลาไทย เช่น 2026-12-22 03:00) — เว้นว่างได้"
+        required: false
+      note_th:
+        description: "ข้อความเพิ่ม ภาษาไทย (เว้นว่างได้)"
+        required: false
+      note_en:
+        description: "Extra note in English (optional)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write status.json
+        env:
+          STATE: ${{ inputs.state }}
+          BACK: ${{ inputs.back }}
+          NOTE_TH: ${{ inputs.note_th }}
+          NOTE_EN: ${{ inputs.note_en }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          back = os.environ.get("BACK", "").strip()
+          back_utc = None
+          if back:
+              local = dt.datetime.strptime(back, "%Y-%m-%d %H:%M")          # Thai time, UTC+7
+              back_utc = (local - dt.timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:00Z")
+          with open("status.json", encoding="utf-8") as f:
+              old = json.load(f)
+          note = {k: v for k, v in {"th": os.environ.get("NOTE_TH", "").strip(), "en": os.environ.get("NOTE_EN", "").strip()}.items() if v}
+          status = {
+              "state": os.environ["STATE"],
+              "backUtc": back_utc if os.environ["STATE"] != "ok" else None,
+              "note": note if os.environ["STATE"] != "ok" else {},
+              "links": old.get("links", {}),
+              "updatedUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          }
+          with open("status.json", "w", encoding="utf-8") as f:
+              json.dump(status, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(json.dumps(status, ensure_ascii=False, indent=2))
+          PY
+      - name: Publish
+        run: |
+          git config user.name "status-bot"
+          git config user.email "status-bot@users.noreply.github.com"
+          git add status.json
+          git commit -m "Status: ${{ inputs.state }}" || echo "no change"
+          git push

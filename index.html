@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tohpai · โต๊ะไพ่ — เกมไพ่ไทยออนไลน์</title>
+<meta name="description" content="โต๊ะไพ่ (Tohpai) เกมไพ่ไทยออนไลน์ ดัมมี่ มิกซ์เท็น เก้าเก ไพ่ 21 เล่นกับเพื่อนหรือบอทได้ทันทีบนเว็บ">
+<meta property="og:title" content="Tohpai · โต๊ะไพ่">
+<meta property="og:description" content="เกมไพ่ไทยออนไลน์ — ดัมมี่ มิกซ์เท็น เก้าเก ไพ่ 21">
+<meta property="og:url" content="https://www.tohpai.com/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a1d">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --felt: #12382a;
+    --felt-deep: #0b241a;
+    --line: rgba(255, 255, 255, 0.10);
+    --text: #f3f1e8;
+    --muted: #b9c7bd;
+    --gold: #f2c14e;
+    --gold-deep: #c9952a;
+    --red: #d64545;
+    --card: #fbfaf5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(ellipse at 50% -10%, #1f5a40 0%, transparent 60%),
+      linear-gradient(180deg, var(--felt) 0%, var(--felt-deep) 100%);
+    background-color: var(--felt-deep);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .top a.play-small {
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold);
+  }
+  .top a.play-small:hover { background: rgba(242, 193, 78, 0.12); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; padding: 40px 0 56px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; margin: 0 0 12px; }
+  .hero h1 .th { color: var(--gold); }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-weight: 700; font-size: 1.1rem; padding: 14px 28px; border-radius: 14px;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%); color: #2a1d00;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .cta .note { color: var(--muted); font-size: 0.95rem; }
+
+  .fan { position: relative; height: 300px; }
+  .pc {
+    position: absolute; left: 50%; top: 50%; width: 132px; height: 186px; margin: -93px 0 0 -66px;
+    background: var(--card); border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    color: #1b1b1b; font-weight: 700; transform-origin: 50% 120%;
+  }
+  .pc .c { position: absolute; left: 10px; top: 6px; font-size: 1.5rem; line-height: 1.05; text-align: center; }
+  .pc .big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4.2rem; }
+  .pc.r { color: var(--red); }
+  .pc:nth-child(1) { transform: rotate(-24deg) translateX(-34px); }
+  .pc:nth-child(2) { transform: rotate(-8deg) translateX(-10px); }
+  .pc:nth-child(3) { transform: rotate(8deg) translateX(10px); }
+  .pc:nth-child(4) { transform: rotate(24deg) translateX(34px); }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  .games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .game {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  }
+  .game .suit { font-size: 1.8rem; line-height: 1; }
+  .game .suit.r { color: var(--red); }
+  .game h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+  .nb { white-space: nowrap; }
+  .game p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--gold); }
+  .feature p { margin: 0; color: var(--muted); }
+
+  .final { text-align: center; padding: 56px 0 64px; }
+  .final h2 { font-size: 1.9rem; }
+  .final .btn { margin-top: 12px; }
+
+  .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .faq div { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .faq h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .faq p { margin: 0; color: var(--muted); }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .contact a {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600;
+    padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); color: inherit;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .contact a:hover { background: rgba(255, 255, 255, 0.12); }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 32px; color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .cta { justify-content: center; }
+    .fan { height: 240px; order: -1; }
+    .pc { transform-origin: 50% 130%; width: 104px; height: 146px; margin: -73px 0 0 -52px; }
+    .pc .big { font-size: 3.2rem; }
+    .games { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .games { grid-template-columns: 1fr; }
+    .top a.play-small { padding: 7px 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/icon.svg" alt="">Tohpai · โต๊ะไพ่</a>
+    </header>
+
+    <div class="hero">
+      <div>
+        <h1>Tohpai<br><span class="th">โต๊ะไพ่</span></h1>
+        <p class="lead">เกมไพ่ไทยออนไลน์ นั่งโต๊ะเดียวกับเพื่อน หรือฝึกมือกับบอทได้ทุกเวลา</p>
+        <div class="cta">
+          <span class="note">กำลังพัฒนา เปิดให้เล่นเร็วๆ นี้</span>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="pc"><span class="c">A<br>♠</span><span class="big">♠</span></div>
+        <div class="pc r"><span class="c">K<br>♥</span><span class="big">♥</span></div>
+        <div class="pc r"><span class="c">Q<br>♦</span><span class="big">♦</span></div>
+        <div class="pc"><span class="c">J<br>♣</span><span class="big">♣</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>เกมบนโต๊ะ</h2>
+      <p class="sub">เกมไพ่ที่คนไทยคุ้นเคย กติกาแบบที่เล่นกันจริง</p>
+      <div class="games">
+        <div class="game">
+          <div class="suit">♠</div>
+          <h3>ดัมมี่</h3>
+          <p>ไพ่ดัมมี่ไทยแท้ จั่ว เกิด ฝาก และ<span class="nb">น็อก</span>ให้ไวกว่าคนอื่น</p>
+        </div>
+        <div class="game">
+          <div class="suit r">♥</div>
+          <h3>มิกซ์เท็น</h3>
+          <p>เกมไพ่สายดัมมี่ จับคู่ไพ่ให้รวมได้สิบ <span class="nb">ลุ้นน็อก</span>ทุกตา</p>
+        </div>
+        <div class="game">
+          <div class="suit r">♦</div>
+          <h3>เก้าเก</h3>
+          <p>เก้าเกแบบไทย 3 ใบ ไม่มีไพ่หัว ไม่มี Joker สนุกเข้มข้น</p>
+        </div>
+        <div class="game">
+          <div class="suit">♣</div>
+          <h3>ไพ่ 21</h3>
+          <p>ไพ่ 21 พื้นบ้าน เจ้ามือเปิดจับทีละขา จั่วเพิ่มได้ถึง 5 ใบ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="features">
+        <div class="feature">
+          <h3>จับโต๊ะด่วน</h3>
+          <p>เลือกเกมกับจำนวนคน ระบบหาโต๊ะให้ทันที เล่นต่อเนื่องได้ทีละรอบ</p>
+        </div>
+        <div class="feature">
+          <h3>บอทหลายระดับ</h3>
+          <p>ฝึกมือกับบอทตั้งแต่มือใหม่จนถึงมือโปร จังหวะเล่นเหมือนคนจริง</p>
+        </div>
+        <div class="feature">
+          <h3>เล่นได้ทุกจอ</h3>
+          <p>เปิดบนเว็บได้ทั้งมือถือ แท็บเล็ต และคอมพิวเตอร์ แอป iOS และ Android เร็วๆ นี้</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fair play (Dan 2026-12-20): the same answers as the app's "เล่นอย่างยุติธรรม" page; checked against the server code. -->
+  <section id="fair-play">
+    <div class="wrap">
+      <h2>เล่นอย่างยุติธรรม</h2>
+      <p class="sub">โต๊ะของเรามีทั้งผู้เล่นจริงและผู้เล่น AI เพื่อให้มีโต๊ะเล่นได้ทันทีทุกเวลา คำถามที่หลายคนสงสัย เราตอบตรงๆ</p>
+      <div class="faq">
+        <div><h3>ไพ่สับอย่างไร</h3><p>ทุกตา server สร้างสำรับใหม่และสับทั้งสำรับด้วยตัวสุ่มแบบเข้ารหัส ไม่มีใครกำหนดไพ่ล่วงหน้าได้ ทั้งเรา ผู้เล่น และ AI</p></div>
+        <div><h3>AI เห็นไพ่ของฉันไหม</h3><p>ไม่เห็น AI เห็นแค่ไพ่ในมือตัวเองกับไพ่ที่เปิดบนโต๊ะ ไม่เห็นไพ่ในมือใคร และไม่เห็นไพ่ในกองจั่ว</p></div>
+        <div><h3>AI ช่วยกันเล่นไหม</h3><p>ไม่ AI แต่ละที่นั่งคิดเอง ไม่รู้ไพ่ของ AI ตัวอื่น</p></div>
+        <div><h3>แพ้หรือชนะตามยอดเติมเงินไหม</h3><p>ไม่ ไพ่ การเลือกโต๊ะ และฝีมือของ AI ไม่เกี่ยวกับยอดเติมเงิน ยอดเครดิต หรือผลแพ้ชนะที่ผ่านมาของคุณ</p></div>
+        <div><h3>AI เก่งแค่ไหน</h3><p>มีหลายระดับปนกันเหมือนคนจริง โต๊ะอัตราสูงจะเจอ AI ที่เล่นเก่งกว่า เหมือนวงใหญ่ในชีวิตจริง ไม่มีใครมีเครดิตมากขนาดนั้นได้ด้วยดวงอย่างเดียว</p></div>
+        <div><h3>AI ชนะตลอดไหม</h3><p>ไม่ AI ได้เสียเครดิตจริงตามผลเกม แพ้ได้เหมือนทุกคน</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (Dan 2026-12-20): the app's "แจ้งปัญหา" button opens this section. Put each channel's link in its href;
+       a button with an empty href is not shown, so channels can be added or changed here without an app update. -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>ติดต่อเรา / แจ้งปัญหา</h2>
+      <p class="sub">สงสัยว่าเกมไหนผิดปกติ แจ้งพร้อม ID ผู้เล่น เกม และเวลาที่เล่น ถ้าคุณอนุญาตให้เก็บข้อมูลการเล่นไว้ เราจะเปิดบันทึกเกมนั้นมาไล่ดูให้</p>
+      <div class="contact">
+        <a data-channel href="">✉️ อีเมล</a>
+        <a data-channel href="">💬 LINE</a>
+        <a data-channel href="">💬 Messenger</a>
+      </div>
+      <p class="sub" id="contact-soon" hidden>ช่องทางติดต่อกำลังจะเปิดเร็วๆ นี้</p>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('#contact a[data-channel]').forEach(function (a) { if (!a.getAttribute('href')) a.remove(); });
+    if (!document.querySelector('#contact a[data-channel]')) document.getElementById('contact-soon').hidden = false;
+  </script>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>กำลังจัดโต๊ะอยู่</h2>
+      <p class="sub">เปิดให้เล่นเร็วๆ นี้</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Tohpai · โต๊ะไพ่ — Thai Card Games</span>
+    </div>
+  </footer>
+</body>
+</html>
