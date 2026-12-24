@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tohpai · โต๊ะไพ่ — เกมไพ่ไทยออนไลน์</title>
-<meta name="description" content="โต๊ะไพ่ (Tohpai) เกมไพ่ไทยออนไลน์ ดัมมี่ มิกซ์เท็น เก้าเก ไพ่ 21 เล่นกับเพื่อนหรือบอทได้ทันทีบนเว็บ">
+<meta name="description" content="โต๊ะไพ่ (Tohpai) เกมไพ่ไทยออนไลน์ 8 เกม ดัมมี่ ผสมสิบ เก้าเก ไพ่ 21 ป๊อกเด้ง สามกอง ไพ่แคง สลาฟ เล่นกับเพื่อนหรือบอทได้ทันทีบนเว็บ">
 <meta property="og:title" content="Tohpai · โต๊ะไพ่">
-<meta property="og:description" content="เกมไพ่ไทยออนไลน์ — ดัมมี่ มิกซ์เท็น เก้าเก ไพ่ 21">
+<meta property="og:description" content="เกมไพ่ไทยออนไลน์ 8 เกม — ดัมมี่ ผสมสิบ เก้าเก ไพ่ 21 ป๊อกเด้ง สามกอง ไพ่แคง สลาฟ">
 <meta property="og:url" content="https://www.tohpai.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.tohpai.com/share.png">
@@ -86,8 +86,7 @@
   .game {
     background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
   }
-  .game .suit { font-size: 1.8rem; line-height: 1; }
-  .game .suit.r { color: var(--red); }
+  .game img { display: block; width: 84px; height: 84px; }
   .game h3 { margin: 12px 0 6px; font-size: 1.15rem; }
   .nb { white-space: nowrap; }
   .game p { margin: 0; color: var(--muted); font-size: 0.95rem; }
@@ -124,7 +123,12 @@
     .features { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
-    .games { grid-template-columns: 1fr; }
+    /* On a phone the icon stands beside its game: eight games stay short to scroll. */
+    .games { grid-template-columns: 1fr; gap: 12px; }
+    .game { display: grid; grid-template-columns: 68px 1fr; column-gap: 16px; align-items: center; padding: 14px 16px; }
+    .game img { width: 68px; height: 68px; grid-row: 1 / 3; }
+    .game h3 { margin: 0 0 2px; align-self: end; }
+    .game p { align-self: start; }
     .top a.play-small { padding: 7px 12px; }
   }
 </style>
@@ -149,28 +153,48 @@
 
   <section>
     <div class="wrap">
-      <h2>เกมบนโต๊ะ</h2>
+      <h2>8 เกมบนโต๊ะไพ่</h2>
       <p class="sub">เกมไพ่ที่คนไทยคุ้นเคย กติกาแบบที่เล่นกันจริง</p>
       <div class="games">
         <div class="game">
-          <div class="suit">♠</div>
-          <h3>ดัมมี่</h3>
-          <p>ไพ่ดัมมี่ไทยแท้ จั่ว เกิด ฝาก และ<span class="nb">น็อก</span>ให้ไวกว่าคนอื่น</p>
+          <img src="/games/thaiDummy.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ไพ่ดัมมี่ไทย</h3>
+          <p>ลงไพ่เป็นชุด ฝากไพ่ให้มือเบา แล้วทิ้งใบสุดท้าย<span class="nb">น็อค</span>ก่อนใคร</p>
         </div>
         <div class="game">
-          <div class="suit r">♥</div>
-          <h3>มิกซ์เท็น</h3>
-          <p>เกมไพ่สายดัมมี่ จับคู่ไพ่ให้รวมได้สิบ <span class="nb">ลุ้นน็อก</span>ทุกตา</p>
+          <img src="/games/mixedTen.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ผสมสิบ</h3>
+          <p>จับคู่ไพ่ให้รวมกันได้สิบ เก็บแต้ม แล้ว<span class="nb">น็อค</span>เมื่อไพ่ในมือครบคู่</p>
         </div>
         <div class="game">
-          <div class="suit r">♦</div>
+          <img src="/games/kaoKae.png" alt="" width="84" height="84" loading="lazy">
           <h3>เก้าเก</h3>
-          <p>เก้าเกแบบไทย 3 ใบ ไม่มีไพ่หัว ไม่มี Joker สนุกเข้มข้น</p>
+          <p>ไพ่ 3 ใบ วัดใจกันรอบเดียวแล้วเปิดไพ่ ใครใหญ่สุดได้<span class="nb">กองกลาง</span>ไปทั้งหมด</p>
         </div>
         <div class="game">
-          <div class="suit">♣</div>
+          <img src="/games/blackjack21.png" alt="" width="84" height="84" loading="lazy">
           <h3>ไพ่ 21</h3>
-          <p>ไพ่ 21 พื้นบ้าน เจ้ามือเปิดจับทีละขา จั่วเพิ่มได้ถึง 5 ใบ</p>
+          <p>จั่วให้ใกล้ 21 โดยไม่บอด แล้วลุ้นตอน<span class="nb">เจ้ามือเปิดจับ</span>ทีละขา</p>
+        </div>
+        <div class="game">
+          <img src="/games/pokerDeng.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ป๊อกเด้ง</h3>
+          <p>ไพ่ 2 ใบ จั่วเพิ่มได้อีกใบ แต้มใกล้ 9 ชนะเจ้ามือ <span class="nb">ได้เด้ง</span>ก็ได้หลายเท่า</p>
+        </div>
+        <div class="game">
+          <img src="/games/samKong.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ไพ่สามกอง</h3>
+          <p>ได้ไพ่ 13 ใบ จัดเป็นสามกอง บน กลาง ล่าง แล้วเทียบกับทุกคน<span class="nb">ทีละกอง</span></p>
+        </div>
+        <div class="game">
+          <img src="/games/paiKang.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ไพ่แคง</h3>
+          <p>จั่วและทิ้งให้แต้มในมือน้อยที่สุด มั่นใจเมื่อไรก็ขาน <span class="nb">“แคง”</span> เปิดไพ่วัดกัน</p>
+        </div>
+        <div class="game">
+          <img src="/games/slave.png" alt="" width="84" height="84" loading="lazy">
+          <h3>ไพ่สลาฟ</h3>
+          <p>ลงไพ่ให้หมดมือก่อน คนแรกเป็นคิง คนสุดท้ายเป็นสลาฟ รอบหน้าต้อง<span class="nb">ส่งไพ่ดี</span>ให้คิง</p>
         </div>
       </div>
     </div>

@@ -4,6 +4,8 @@ The public page of Tohpai (โต๊ะไพ่) at www.tohpai.com and the game
 up when the game server is down.
 
 - `index.html` — the page; `game.png` is a picture of the app's game page.
+- `games/*.png` — the games' icons, 192 px copies of the app's `dummydesk_master/assets/images/games/`; copy them again when one
+  changes there. Names and rules follow the app too.
 - `icon.svg`, `icon.png`, `logo.svg` — the Tohpai logo, written by the game's `tools/branding/make_icons.py --site`; do not edit
   them here. `share.png` (1200 × 630) is what LINE and Facebook show with a link.
 - `status.json` — read by the app when it cannot reach the game server:
