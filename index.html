@@ -8,9 +8,15 @@
 <meta property="og:title" content="Tohpai · โต๊ะไพ่">
 <meta property="og:description" content="เกมไพ่ไทยออนไลน์ — ดัมมี่ มิกซ์เท็น เก้าเก ไพ่ 21">
 <meta property="og:url" content="https://www.tohpai.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.tohpai.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f2a1d">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
+<link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
@@ -65,19 +71,12 @@
   .btn:hover { filter: brightness(1.06); }
   .cta .note { color: var(--muted); font-size: 0.95rem; }
 
-  .fan { position: relative; height: 300px; }
-  .pc {
-    position: absolute; left: 50%; top: 50%; width: 132px; height: 186px; margin: -93px 0 0 -66px;
-    background: var(--card); border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    color: #1b1b1b; font-weight: 700; transform-origin: 50% 120%;
-  }
-  .pc .c { position: absolute; left: 10px; top: 6px; font-size: 1.5rem; line-height: 1.05; text-align: center; }
-  .pc .big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4.2rem; }
-  .pc.r { color: var(--red); }
-  .pc:nth-child(1) { transform: rotate(-24deg) translateX(-34px); }
-  .pc:nth-child(2) { transform: rotate(-8deg) translateX(-10px); }
-  .pc:nth-child(3) { transform: rotate(8deg) translateX(10px); }
-  .pc:nth-child(4) { transform: rotate(24deg) translateX(34px); }
+  /* The logo: the table's name stands over the letters, right of the cards, as in the app. */
+  .hero h1.logo { position: relative; width: min(100%, 440px); margin: 0 0 20px; font-size: min(3.45rem, 12.4vw); }
+  .logo img { display: block; width: 100%; height: auto; }
+  .logo .th { position: absolute; left: 47%; width: 52%; top: 11%; text-align: center; line-height: 1.3; font-weight: 600; }
+  .phone { justify-self: center; width: 250px; height: 440px; border: 8px solid #0a0f0d; border-radius: 32px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+  .phone img { display: block; width: 100%; }
 
   section { padding: 48px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 1.6rem; margin: 0 0 8px; }
@@ -120,9 +119,7 @@
     .hero { grid-template-columns: 1fr; padding-top: 16px; text-align: center; }
     .hero p.lead { margin-left: auto; margin-right: auto; }
     .cta { justify-content: center; }
-    .fan { height: 240px; order: -1; }
-    .pc { transform-origin: 50% 130%; width: 104px; height: 146px; margin: -73px 0 0 -52px; }
-    .pc .big { font-size: 3.2rem; }
+    .hero h1.logo { margin-left: auto; margin-right: auto; }
     .games { grid-template-columns: repeat(2, 1fr); }
     .features { grid-template-columns: 1fr; }
   }
@@ -135,23 +132,18 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="/"><img src="/icon.svg" alt="">Tohpai · โต๊ะไพ่</a>
+      <a class="brand" href="/"><img src="/icon.svg?v=2" alt="">Tohpai · โต๊ะไพ่</a>
     </header>
 
     <div class="hero">
       <div>
-        <h1>Tohpai<br><span class="th">โต๊ะไพ่</span></h1>
+        <h1 class="logo"><img src="/logo.svg" alt="Tohpai"><span class="th">โต๊ะไพ่</span></h1>
         <p class="lead">เกมไพ่ไทยออนไลน์ นั่งโต๊ะเดียวกับเพื่อน หรือฝึกมือกับบอทได้ทุกเวลา</p>
         <div class="cta">
           <span class="note">กำลังพัฒนา เปิดให้เล่นเร็วๆ นี้</span>
         </div>
       </div>
-      <div class="fan" aria-hidden="true">
-        <div class="pc"><span class="c">A<br>♠</span><span class="big">♠</span></div>
-        <div class="pc r"><span class="c">K<br>♥</span><span class="big">♥</span></div>
-        <div class="pc r"><span class="c">Q<br>♦</span><span class="big">♦</span></div>
-        <div class="pc"><span class="c">J<br>♣</span><span class="big">♣</span></div>
-      </div>
+      <div class="phone"><img src="/game.png" alt="หน้าเลือกเกมในแอป Tohpai"></div>
     </div>
   </div>
 

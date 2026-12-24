@@ -3,7 +3,9 @@
 The public page of Tohpai (โต๊ะไพ่) at www.tohpai.com and the game's status file, hosted on GitHub Pages so both stay
 up when the game server is down.
 
-- `index.html`, `icon.svg` — the page.
+- `index.html` — the page; `game.png` is a picture of the app's game page.
+- `icon.svg`, `icon.png`, `logo.svg` — the Tohpai logo, written by the game's `tools/branding/make_icons.py --site`; do not edit
+  them here. `share.png` (1200 × 630) is what LINE and Facebook show with a link.
 - `status.json` — read by the app when it cannot reach the game server:
   - `state`: `ok` · `maintenance` · `incident`
   - `backUtc`: when the game is expected back (UTC, or null)
